@@ -1,0 +1,44 @@
+# Enable rewrite engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /TALENT-main/
+    
+    # Redirect index.html to index.php
+    RewriteCond %{THE_REQUEST} ^GET.*index\.html [NC]
+    RewriteRule ^(.*)index\.html$ /$1 [R=301,L]
+    
+    # If no file extension is given, serve index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} ^/$
+    RewriteRule ^(.*)$ index.php [L]
+</IfModule>
+
+# Set default index files
+DirectoryIndex index.php index.html
+
+# Enable PHP error display for development (disable in production)
+php_flag display_errors On
+php_flag display_startup_errors On
+php_value error_reporting E_ALL
+
+# Set max execution time
+php_value max_execution_time 300
+
+# Allow .htaccess to override
+Options -Indexes
+Options +FollowSymLinks
+
+# MIME types
+AddType application/javascript .js
+AddType text/css .css
+AddType image/jpeg .jpg .jpeg
+AddType image/png .png
+AddType video/mp4 .mp4
+
+# Enable CORS for local development
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>

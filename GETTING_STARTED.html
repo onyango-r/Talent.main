@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started - Football Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.2rem;
+        }
+        
+        .status {
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .steps {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .step {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .step h2 {
+            display: inline-block;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .step p {
+            color: #666;
+            line-height: 1.8;
+            margin: 10px 0;
+        }
+        
+        .step ul {
+            margin: 15px 0 15px 40px;
+        }
+        
+        .step li {
+            color: #666;
+            margin: 8px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 10px 10px 0;
+            transition: transform 0.2s;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .links {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .links h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .link-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .link-item h3 {
+            color: #333;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        
+        .link-item a {
+            color: #667eea;
+            text-decoration: none;
+            word-break: break-all;
+            font-size: 0.9rem;
+        }
+        
+        .credentials {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .credentials h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .credentials code {
+            background: rgba(0,0,0,0.1);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        
+        .warning {
+            background: #f8d7da;
+            border: 2px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .success-icon {
+            font-size: 3rem;
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .footer p {
+            color: #666;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>⚽ Football Portfolio</h1>
+            <p>Your website is ready! Follow these simple steps to get started.</p>
+        </div>
+        
+        <div class="status">
+            <i class="fas fa-rocket"></i> Status: Ready to Launch!
+        </div>
+        
+        <div class="steps">
+            <div class="step">
+                <span class="step-number">1</span>
+                <h2>Install XAMPP</h2>
+                <p>Download and install XAMPP (includes Apache, MySQL, and PHP):</p>
+                <a href="https://www.apachefriends.org/" target="_blank" class="btn">
+                    <i class="fas fa-download"></i> Download XAMPP
+                </a>
+                <p style="margin-top: 15px;">After installation, open XAMPP Control Panel and start:</p>
+                <ul>
+                    <li><strong>Apache</strong> - Web server</li>
+                    <li><strong>MySQL</strong> - Database server</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">2</span>
+                <h2>Copy Project Files</h2>
+                <p>Copy the <strong>TALENT-main</strong> folder to your XAMPP directory:</p>
+                <div class="credentials">
+                    <h3><i class="fas fa-folder"></i> Destination Path:</h3>
+                    <p><code>C:\xampp\htdocs\TALENT-main\</code></p>
+                </div>
+                <p>Or use the quick start script:</p>
+                <p><strong>Double-click:</strong> <code>START_WEBSITE.bat</code></p>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">3</span>
+                <h2>Install Database</h2>
+                <p>Set up the database for contact forms and CV management:</p>
+                <p><strong>Option 1:</strong> Double-click <code>INSTALL_DATABASE.bat</code></p>
+                <p><strong>Option 2:</strong> Visit the installation page:</p>
+                <a href="http://localhost/TALENT-main/backend/install.php" class="btn" target="_blank">
+                    <i class="fas fa-database"></i> Install Database
+                </a>
+                <div class="credentials" style="margin-top: 15px;">
+                    <h3><i class="fas fa-key"></i> Default Database Settings:</h3>
+                    <p><strong>Host:</strong> <code>localhost</code></p>
+                    <p><strong>Username:</strong> <code>root</code></p>
+                    <p><strong>Password:</strong> <code>(leave empty)</code></p>
+                    <p><strong>Database:</strong> <code>football_portfolio</code></p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">4</span>
+                <h2>Access Your Website</h2>
+                <p>Open your browser and visit:</p>
+                <a href="http://localhost/TALENT-main/" class="btn" target="_blank">
+                    <i class="fas fa-globe"></i> Open Website
+                </a>
+                <a href="http://localhost/TALENT-main/backend/admin/login.php" class="btn" target="_blank">
+                    <i class="fas fa-lock"></i> Open Admin Panel
+                </a>
+                <div class="credentials" style="margin-top: 15px;">
+                    <h3><i class="fas fa-user-shield"></i> Admin Credentials:</h3>
+                    <p><strong>Username:</strong> <code>admin</code></p>
+                    <p><strong>Password:</strong> <code>admin123</code></p>
+                </div>
+                <div class="warning">
+                    <i class="fas fa-exclamation-triangle"></i> <strong>Important:</strong> Change the admin password after first login!
+                </div>
+            </div>
+        </div>
+        
+        <div class="links">
+            <h2><i class="fas fa-link"></i> Quick Links</h2>
+            <div class="link-grid">
+                <div class="link-item">
+                    <h3><i class="fas fa-home"></i> Main Website</h3>
+                    <a href="http://localhost/TALENT-main/" target="_blank">http://localhost/TALENT-main/</a>
+                </div>
+                
+                <div class="link-item">
+                    <h3><i class="fas fa-user-lock"></i> Admin Login</h3>
+                    <a href="http://localhost/TALENT-main/backend/admin/login.php" target="_blank">Admin Panel</a>
+                </div>
+                
+                <div class="link-item">
+                    <h3><i class="fas fa-database"></i> Database Setup</h3>
+                    <a href="http://localhost/TALENT-main/backend/install.php" target="_blank">Install Database</a>
+                </div>
+                
+                <div class="link-item">
+                    <h3><i class="fas fa-vial"></i> API Tester</h3>
+                    <a href="http://localhost/TALENT-main/backend/api/test-api.html" target="_blank">Test APIs</a>
+                </div>
+                
+                <div class="link-item">
+                    <h3><i class="fas fa-server"></i> phpMyAdmin</h3>
+                    <a href="http://localhost/phpmyadmin" target="_blank">Database Manager</a>
+                </div>
+                
+                <div class="link-item">
+                    <h3><i class="fas fa-book"></i> Documentation</h3>
+                    <a href="README.md">README.md</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="links">
+            <h2><i class="fas fa-check-square"></i> What You Can Do</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                <div>
+                    <h3 style="color: #333; margin-bottom: 10px;"><i class="fas fa-users"></i> As a Visitor:</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 8px 0; color: #666;"><i class="fas fa-check" style="color: #28a745;"></i> View football portfolio</li>
+                        <li style="padding: 8px 0; color: #666;"><i class="fas fa-check" style="color: #28a745;"></i> Browse photo gallery</li>
+                        <li style="padding: 8px 0; color: #666;"><i class="fas fa-check" style="color: #28a745;"></i> Watch video highlights</li>
+                        <li style="padding: 8px 0; color: #666;"><i class="fas fa-check" style="color: #28a745;"></i> Send contact messages</li>
+                        <li style="padding: 8px 0; color: #666;"><i class="fas fa-check" style="color: #28a745;"></i> Download CV</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: #333; margin-bottom: 10px;"><i class="fas fa-user-shield"></i> As an Admin:</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 8px 0; color: #666;"><i class="fas fa-check" style="color: #28a745;"></i> View all messages</li>
+                        <li style="padding: 8px 0; color: #666;"><i class="fas fa-check" style="color: #28a745;"></i> Upload CV files</li>
+                        <li style="padding: 8px 0; color: #666;"><i class="fas fa-check" style="color: #28a745;"></i> See statistics</li>
+                        <li style="padding: 8px 0; color: #666;"><i class="fas fa-check" style="color: #28a745;"></i> Manage content</li>
+                        <li style="padding: 8px 0; color: #666;"><i class="fas fa-check" style="color: #28a745;"></i> Monitor activity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <h3 style="color: #333; margin-bottom: 15px;">Need Help?</h3>
+            <p><i class="fas fa-book"></i> Check <strong>SETUP_INSTRUCTIONS.md</strong> for detailed guide</p>
+            <p><i class="fas fa-book"></i> Check <strong>XAMPP_ACCESS_GUIDE.md</strong> for XAMPP help</p>
+            <p><i class="fas fa-envelope"></i> Email: chrispineraduk25@icloud.com</p>
+            <p><i class="fas fa-phone"></i> Phone: +254 716 161 422</p>
+            <p style="margin-top: 20px; color: #999;">© 2025 Raduk Crispine Onyango. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

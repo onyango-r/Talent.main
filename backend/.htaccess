@@ -1,0 +1,35 @@
+# Prevent directory browsing
+Options -Indexes
+
+# Protect uploads directory from direct access
+<FilesMatch "\.(pdf|doc|docx)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Allow access only through download script
+<Files "download-cv.php">
+    Order Allow,Deny
+    Allow from all
+</Files>
+
+# Enable PHP error logging (disable display_errors in production)
+php_flag display_errors Off
+php_flag log_errors On
+
+# Set maximum upload size
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
+
+# Protect sensitive files
+<FilesMatch "^(config\.php|database\.sql)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Enable CORS for API endpoints
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>

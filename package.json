@@ -1,0 +1,24 @@
+{
+  "name": "talent",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/onyango-r/TALENT.git"
+  },
+  "keywords": [],
+  "author": "Raduk Chrispine",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/onyango-r/TALENT/issues"
+  },
+  "homepage": "https://github.com/onyango-r/TALENT#readme",
+  "description": "",
+  "dependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  }
+}

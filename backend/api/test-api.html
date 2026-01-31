@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Testing Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .result pre {
+            margin-top: 10px;
+            background: rgba(0,0,0,0.05);
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+        }
+        
+        .test-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-vial"></i> API Testing Tool</h1>
+            <p>Test your backend API endpoints</p>
+        </div>
+        
+        <!-- Test Contact Form -->
+        <div class="card">
+            <h2><i class="fas fa-envelope"></i> Test Contact Form</h2>
+            <form id="contactTestForm">
+                <div class="form-group">
+                    <label for="test_name">Name</label>
+                    <input type="text" id="test_name" value="John Doe" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="test_email">Email</label>
+                    <input type="email" id="test_email" value="john@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="test_message">Message</label>
+                    <textarea id="test_message" required>This is a test message from the API testing tool.</textarea>
+                </div>
+                
+                <button type="submit" class="btn" id="submitContactBtn">
+                    <i class="fas fa-paper-plane"></i> Send Test Message
+                </button>
+                
+                <div id="contactResult" class="result"></div>
+            </form>
+        </div>
+        
+        <!-- Test CV Info -->
+        <div class="card">
+            <h2><i class="fas fa-file-alt"></i> Test CV Endpoints</h2>
+            
+            <div class="test-buttons">
+                <button class="btn" onclick="testGetCVInfo()">
+                    <i class="fas fa-info-circle"></i> Get CV Info
+                </button>
+                
+                <button class="btn" onclick="testDownloadCV()">
+                    <i class="fas fa-download"></i> Download CV
+                </button>
+            </div>
+            
+            <div id="cvResult" class="result"></div>
+        </div>
+        
+        <!-- Test Database Connection -->
+        <div class="card">
+            <h2><i class="fas fa-database"></i> Test Database Connection</h2>
+            
+            <button class="btn" onclick="testDBConnection()">
+                <i class="fas fa-plug"></i> Test Connection
+            </button>
+            
+            <div id="dbResult" class="result"></div>
+        </div>
+        
+        <!-- Instructions -->
+        <div class="card">
+            <h2><i class="fas fa-info-circle"></i> Instructions</h2>
+            <p style="line-height: 1.8; color: #666;">
+                <strong>1. Contact Form Test:</strong> Fill in the form and click "Send Test Message" to test the contact API.<br>
+                <strong>2. CV Info Test:</strong> Click "Get CV Info" to retrieve information about the uploaded CV.<br>
+                <strong>3. CV Download Test:</strong> Click "Download CV" to test the download functionality.<br>
+                <strong>4. Database Test:</strong> Click "Test Connection" to verify database connectivity.<br><br>
+                <strong>Note:</strong> Make sure your backend is running and the database is set up before testing.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Test Contact Form
+        document.getElementById('contactTestForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitContactBtn');
+            const result = document.getElementById('contactResult');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            
+            const data = {
+                name: document.getElementById('test_name').value,
+                email: document.getElementById('test_email').value,
+                message: document.getElementById('test_message').value
+            };
+            
+            try {
+                const response = await fetch('../contact.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const responseData = await response.json();
+                
+                result.style.display = 'block';
+                result.className = 'result ' + (responseData.success ? 'success' : 'error');
+                result.innerHTML = `
+                    <strong>${responseData.success ? 'Success!' : 'Error!'}</strong><br>
+                    ${responseData.message}
+                    <pre>${JSON.stringify(responseData, null, 2)}</pre>
+                `;
+            } catch (error) {
+                result.style.display = 'block';
+                result.className = 'result error';
+                result.innerHTML = `
+                    <strong>Error!</strong><br>
+                    ${error.message}
+                `;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Test Message';
+            }
+        });
+        
+        // Test Get CV Info
+        async function testGetCVInfo() {
+            const result = document.getElementById('cvResult');
+            
+            try {
+                const response = await fetch('../get-cv-info.php');
+                const data = await response.json();
+                
+                result.style.display = 'block';
+                result.className = 'result ' + (data.success ? 'success' : 'error');
+                result.innerHTML = `
+                    <strong>${data.success ? 'Success!' : 'Error!'}</strong><br>
+                    ${data.message || 'CV information retrieved'}
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                result.style.display = 'block';
+                result.className = 'result error';
+                result.innerHTML = `
+                    <strong>Error!</strong><br>
+                    ${error.message}
+                `;
+            }
+        }
+        
+        // Test Download CV
+        async function testDownloadCV() {
+            const result = document.getElementById('cvResult');
+            
+            try {
+                const response = await fetch('../get-cv-info.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    window.open('../download-cv.php', '_blank');
+                    result.style.display = 'block';
+                    result.className = 'result success';
+                    result.innerHTML = `
+                        <strong>Success!</strong><br>
+                        Download started. Check your downloads folder.
+                    `;
+                } else {
+                    result.style.display = 'block';
+                    result.className = 'result error';
+                    result.innerHTML = `
+                        <strong>Error!</strong><br>
+                        ${data.message}
+                    `;
+                }
+            } catch (error) {
+                result.style.display = 'block';
+                result.className = 'result error';
+                result.innerHTML = `
+                    <strong>Error!</strong><br>
+                    ${error.message}
+                `;
+            }
+        }
+        
+        // Test Database Connection
+        async function testDBConnection() {
+            const result = document.getElementById('dbResult');
+            
+            try {
+                const response = await fetch('../../test-connection.php');
+                const data = await response.json();
+                
+                result.style.display = 'block';
+                result.className = 'result ' + (data.success ? 'success' : 'error');
+                result.innerHTML = `
+                    <strong>${data.success ? 'Success!' : 'Error!'}</strong><br>
+                    ${data.message}
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                result.style.display = 'block';
+                result.className = 'result error';
+                result.innerHTML = `
+                    <strong>Error!</strong><br>
+                    ${error.message}
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
